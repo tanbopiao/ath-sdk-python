@@ -1,7 +1,8 @@
 # 客户端与平台配置样例
 
 把 `athsdk[mcp]` 的 MCP 服务接入常见桌面客户端与智能体平台的配置参考。
-本篇为**配置级接入**：样例按各平台当期公开文档整理，未逐一实测，以各平台当期文档为准；
+本篇为**配置级接入**：样例按各平台当期公开文档整理，未逐一实测，以各平台当期文档为准
+（n8n 一节已于 2026-12-03 本地端到端实测通过）；
 DSH 与九问的实测指南另见 [dsh-integration.md](dsh-integration.md) 与
 [jiuwen-integration.md](jiuwen-integration.md)。
 
@@ -210,6 +211,27 @@ SSE 流，需 Streamable HTTP POST 兼容——本服务的 streamable-http 端�
 自定义接入支持 Stdio（NPX/UVX）与 HTTP（Streamable HTTP / SSE）两种形态，
 提供表单或 JSON 编辑（`mcpServers` 结构）；stdio 形态即第一档样例的
 `command` / `args` / `env` 三元组。
+
+### n8n
+
+**已实测**（2026-12-03，本地端到端）：n8n 2.49.9（Node ≥ 24）+ MCP Client Tool
+节点（v1.4），AI Agent 挂载后由模型真实发起工具调用：`ath_handshake` 五步
+（发现→握手→授权→确认→令牌）全绿，`ath_request` 访问 `/ath/protected/ping`
+返回接入方 DID，网关审计台账哈希链完整记录全链。
+
+配置要点：
+
+- MCP Client Tool 节点：Endpoint URL 填 `http://<host>:9131/mcp`，Transport
+  选 `httpStreamable`，Authentication 选 None——认证由 ATH 协议层完成，
+  不走 HTTP 层凭据。
+- 节点输出挂到 AI Agent 的 `ai_tool` 口；模型侧用 OpenAI 兼容凭据
+  （自定义 Base URL）即可，工具由 MCP 客户端节点自动发现。
+- 版本注意：n8n 2.50.x 因上游 `@babel/helper-string-parser@^7.29.17`
+  缺版本暂不可安装（2026-12-03 观察），2.49.9 实测可用；n8n 2.x 要求
+  Node ≥ 24。
+- 环境变量与 MCP 服务端共用一套（见 README「MCP 服务」章节）；
+  `ATH_USER_CONFIRM_SECRET` 设置后确认证明由服务端按请求现算，n8n 侧
+  无需配置。
 
 ---
 

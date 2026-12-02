@@ -134,7 +134,7 @@ python -m ath_sdk.mcp_server --transport streamable-http --port 9131
 | LangChain / LangGraph | `athsdk[langchain]` 工具集成 | ✅ 已验证（真实网关端到端） |
 | DeepSeek Harness（DSH） | `athsdk[mcp]` MCP 服务（stdio） | ✅ 已验证（dsh-mcp-client 桥接实测 9/9，见 [docs/dsh-integration.md](docs/dsh-integration.md)） |
 | 九问（openJiuwen / JiuwenSwarm） | `athsdk[mcp]` MCP 服务（stdio） | ✅ 已验证（openjiuwen StdioClient 实测 8/8，见 [docs/jiuwen-integration.md](docs/jiuwen-integration.md)） |
-| MCP 客户端与平台（Dify / Coze / Claude Desktop / Cursor / 百炼 / 千帆等） | `athsdk[mcp]` MCP 服务（stdio + streamable-http） | ✅ 已验证（本地网关端到端 8/8） |
+| MCP 客户端与平台（Dify / Coze / Claude Desktop / Cursor / 百炼 / 千帆等） | `athsdk[mcp]` MCP 服务（stdio + streamable-http） | ✅ 已验证（本地网关端到端 8/8；配置样例见 [docs/clients-platforms.md](docs/clients-platforms.md)） |
 | LlamaIndex / AutoGen / OpenAI Agents SDK / CrewAI | 各框架 MCP 客户端接入本服务 | 按需薄适配 |
 
 ## 安全约定

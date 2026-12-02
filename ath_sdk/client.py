@@ -172,7 +172,14 @@ class ATHConnector:
             return self._token
         if not self.request_id:
             raise ATHError("请先完成授权确认")
-        status, tr = self._post("/ath/token", {"request_id": self.request_id})
+        # P7 对齐: 令牌颁发绑定客户端身份——client_id + 对 request_id 的
+        # client_secret 证明, 防止凭泄露的 request_id 截取令牌
+        client_proof = hmac.new(self.client_secret.encode(),
+                                ("token:" + self.request_id).encode(),
+                                hashlib.sha256).hexdigest()
+        status, tr = self._post("/ath/token", {"request_id": self.request_id,
+                                               "client_id": self.client_id,
+                                               "client_proof": client_proof})
         if status != 200 or not tr.get("access_token", "").startswith("ath_"):
             raise ATHError("令牌颁发失败", status, tr)
         self._token = tr["access_token"]

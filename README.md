@@ -103,6 +103,38 @@ tools = make_ath_tools(agent)          # 默认仅放行 /ath/protected/ 前缀
 未安装 langchain-core 时工具以独立模式工作（逻辑完整，只是不能挂进智能体框架）；
 `allowed_prefixes` 参数可收窄智能体可访问的端点范围，防止越权。完整示例见 `examples/langchain_agent.py`。
 
+## MCP 服务（可选）
+
+把 ATH 能力以标准 MCP 服务对外提供，一份服务覆盖所有支持 MCP 的客户端与平台
+（DSH、华为九问、Dify、Coze、Claude Desktop、Cursor、阿里百炼、百度千帆等）：
+
+```bash
+pip install "athsdk[mcp]"        # 可选增强；不装也不影响主包零依赖
+
+# stdio（桌面客户端 / DSH / 九问本地拉起）
+ATH_GATEWAY=https://gateway.example.com \
+ATH_CLIENT_ID=... ATH_CLIENT_SECRET=... ATH_CLIENT_DID=... \
+python -m ath_sdk.mcp_server
+
+# streamable-http（远程平台：百炼 / 千帆工作流 / Dify 等）
+python -m ath_sdk.mcp_server --transport streamable-http --port 9131
+```
+
+四个工具：`ath_handshake`（九步到令牌一步就绪）、`ath_request`（带令牌访问受保护端点，
+默认仅放行 `/ath/protected/` 前缀）、`ath_verify`（令牌校验）、`ath_status`（配置与令牌状态，密钥零回显）。
+
+配置走环境变量：`ATH_GATEWAY`、`ATH_CLIENT_ID/SECRET/DID`、`ATH_USER_ID`、
+`ATH_USER_CONFIRM_SECRET`（设置后由服务就每次授权请求现算确认证明）、
+`ATH_MCP_ALLOWED_PREFIXES`（路径白名单，逗号分隔）。
+
+### 集成矩阵
+
+| 接入面 | 方式 | 状态 |
+| --- | --- | --- |
+| LangChain / LangGraph | `athsdk[langchain]` 工具集成 | ✅ 已验证（真实网关端到端） |
+| MCP 客户端与平台（DSH / 九问 / Dify / Coze / Claude Desktop / Cursor / 百炼 / 千帆等） | `athsdk[mcp]` MCP 服务（stdio + streamable-http） | ✅ 已验证（本地网关端到端 8/8） |
+| LlamaIndex / AutoGen / OpenAI Agents SDK / CrewAI | 各框架 MCP 客户端接入本服务 | 按需薄适配 |
+
 ## 安全约定
 
 - **凭证外置**：`client_secret` 只在注册响应中返回一次，SDK 不落盘、不打印；建议用环境变量传入。

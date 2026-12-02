@@ -28,6 +28,7 @@ Conformance = "https://github.com/tanbopiao/ath-conformance-suite"
 
 [project.optional-dependencies]
 langchain = ["langchain-core>=0.1"]
+mcp = ["mcp>=1.0"]
 
 [tool.setuptools]
 packages = ["ath_sdk"]

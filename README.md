@@ -92,6 +92,7 @@ python -m ath_sdk --gateway https://gateway.example.com --action handshake   # �
 ## 配套工具
 
 - 一致性测试套件：[ath-conformance-suite](https://github.com/tanbopiao/ath-conformance-suite) —— 对任意 ATH 1.0 网关做端到端一致性验证（13 项检查，可接 CI）。
+- 参考网关实现：[agent-community-gateway](https://github.com/tanbopiao/agent-community-gateway) —— ATH 1.0 网关的产品与评估文档集，含网关参考实现、演示接入指南与实测指标，本 SDK 的对接目标即此协议。
 
 ## 声明
 

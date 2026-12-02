@@ -83,6 +83,26 @@ python -m ath_sdk --gateway https://gateway.example.com --action handshake   # �
 | `revoke()` | — | 吊销令牌，立即失效 |
 | `ready(...)` / `connect(...)` | 0–9 | 一步到位 |
 
+## LangChain 智能体集成（可选）
+
+把已就绪的连接器包成 LangChain 工具，让 AI 智能体在可信握手治理下访问受保护资源：
+
+```bash
+pip install "athsdk[langchain]"   # 可选增强；不装也不影响主包零依赖
+```
+
+```python
+from ath_sdk import connect
+from ath_sdk.langchain_tool import make_ath_tools
+
+agent = connect("https://gateway.example.com", client_id=..., client_secret=...)
+tools = make_ath_tools(agent)          # 默认仅放行 /ath/protected/ 前缀
+# 传入 create_react_agent 等；或独立调用：tools[0].invoke({"path": "/ath/protected/ping"})
+```
+
+未安装 langchain-core 时工具以独立模式工作（逻辑完整，只是不能挂进智能体框架）；
+`allowed_prefixes` 参数可收窄智能体可访问的端点范围，防止越权。完整示例见 `examples/langchain_agent.py`。
+
 ## 安全约定
 
 - **凭证外置**：`client_secret` 只在注册响应中返回一次，SDK 不落盘、不打印；建议用环境变量传入。

@@ -1,7 +1,4 @@
+.nfs*
 __pycache__/
-*.pyc
 *.egg-info/
-build/
 dist/
-config.json
-.env

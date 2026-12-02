@@ -1,0 +1,102 @@
+# ATH SDK（Python）—— 智能体可信握手客户端
+
+对接 [ATH 1.0](https://www.caict.ac.cn)（智能体可信握手协议，Agent Trust Handshake Protocol，schema 0.1）网关的轻量客户端 SDK。
+
+**纯 Python 标准库，零第三方依赖，Python 3.8+，核心就一个文件**——不想装包的话，把 [`ath_sdk/client.py`](ath_sdk/client.py) 直接拷进你的项目也能用。
+
+## 为什么需要它
+
+智能体之间、智能体与服务之间通信前，先「验明身份、讲清权限、再放行」——这就是 ATH 九步可信握手：
+
+```
+发现 → 注册 → 握手互验 → 授权请求 → 三方权限交集确认 → 令牌 → 受保护访问 → 吊销
+```
+
+三方权限交集（Agent 请求 ∩ 用户同意 ∩ 服务策略）保证：客户端要得再多，用户没同意、服务方不允许的权限都拿不到。
+
+## 安装
+
+```bash
+pip install .        # 本仓库克隆后安装
+# 或直接拷贝单文件：
+cp ath_sdk/client.py your_project/ath_client.py
+```
+
+## 十分钟上手
+
+```python
+from ath_sdk import ATHConnector
+
+agent = ATHConnector("https://gateway.example.com")
+
+# 1. 注册（首次）：用网关运营方发放的注册凭证
+agent.register("your-account", "<注册凭证>", scopes=["a2a:discover"])
+# 返回 client_id / client_secret / did，请妥善保存（client_secret 仅注册时返回一次）
+
+# 2. 完成握手与授权（每次会话）
+agent.discover()
+agent.handshake()
+agent.request_scopes(["a2a:discover"], user_id="user-xxx")
+
+# 3. 用户确认：确认凭证由网关运营方就本次请求动态签发（邮箱等带外通道获取）
+agent.confirm(["a2a:discover"], confirm_credential="<确认凭证>")
+
+# 4. 拿令牌、访问受保护资源
+agent.get_token()
+agent.protected("/ath/protected/ping")
+
+# 5. 用完即吊销
+agent.revoke()
+```
+
+或一步到位：
+
+```python
+from ath_sdk import connect
+
+agent = connect("https://gateway.example.com",
+                client_id="...", client_secret="...", client_did="did:ath:...",
+                user_id="user-xxx", confirm_credential="<确认凭证>")
+agent.protected("/ath/protected/ping")
+```
+
+已注册的凭证也可走环境变量：`ATH_CLIENT_ID` / `ATH_CLIENT_SECRET` / `ATH_CLIENT_DID`。
+
+## 命令行自检
+
+```bash
+python -m ath_sdk --gateway https://gateway.example.com --action discover    # 只读发现
+python -m ath_sdk --gateway https://gateway.example.com --action handshake   # 握手互验（需凭证）
+```
+
+## API 一览
+
+| 方法 | 对应步骤 | 说明 |
+| --- | --- | --- |
+| `discover()` | 0 | 读取 `/.well-known/ath.json`，记录支持的权限 |
+| `register(account, credential, scopes)` | — | 注册身份，取得 client_id / client_secret / DID |
+| `handshake()` | 1–4 | 握手发起 + HMAC-SHA256 身份互验 |
+| `request_scopes(scopes, user_id)` | 5–6 | 授权请求，返回 request_id |
+| `confirm(scopes, confirm_credential)` | 7–8 | 用户确认，返回三方交集后的最终权限 |
+| `get_token()` | 9 | 换取访问令牌（自动缓存，TTL 3600s） |
+| `protected(path)` | — | 带令牌访问受保护端点 |
+| `revoke()` | — | 吊销令牌，立即失效 |
+| `ready(...)` / `connect(...)` | 0–9 | 一步到位 |
+
+## 安全约定
+
+- **凭证外置**：`client_secret` 只在注册响应中返回一次，SDK 不落盘、不打印；建议用环境变量传入。
+- **确认凭证动态签发**：每次授权请求由网关运营方就 `request_id + user_id` 现算现发，无法预置或重放——这是三方权限交集设计的一部分。
+- **最小权限**：只请求业务需要的 scope；越权项会被网关三方交集拦截。
+
+## 配套工具
+
+- 一致性测试套件：[ath-conformance-suite](https://github.com/tanbopiao/ath-conformance-suite) —— 对任意 ATH 1.0 网关做端到端一致性验证（13 项检查，可接 CI）。
+
+## 声明
+
+本 SDK 是「对齐信通院 ATH 1.0 规范的实践者」实现的客户端库，非中国信通院官方组件；对接官方评估请以信通院发布为准。
+
+## License
+
+Apache-2.0

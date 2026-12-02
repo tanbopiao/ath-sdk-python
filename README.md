@@ -17,7 +17,7 @@
 ## 安装
 
 ```bash
-pip install .        # 本仓库克隆后安装
+pip install athsdk   # 从 PyPI 安装
 # 或直接拷贝单文件：
 cp ath_sdk/client.py your_project/ath_client.py
 ```

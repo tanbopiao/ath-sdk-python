@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.tanbopiao/athsdk -->
 # ATH SDK（Python）—— 智能体可信握手客户端
 
 对接 [ATH 1.0](https://www.caict.ac.cn)（智能体可信握手协议，Agent Trust Handshake Protocol，schema 0.1）网关的轻量客户端 SDK。
@@ -17,7 +18,7 @@
 ## 安装
 
 ```bash
-pip install athsdk   # 从 PyPI 安装
+pip install ath-sdk-python   # 从 PyPI 安装
 # 或直接拷贝单文件：
 cp ath_sdk/client.py your_project/ath_client.py
 ```
@@ -88,7 +89,7 @@ python -m ath_sdk --gateway https://gateway.example.com --action handshake   # �
 把已就绪的连接器包成 LangChain 工具，让 AI 智能体在可信握手治理下访问受保护资源：
 
 ```bash
-pip install "athsdk[langchain]"   # 可选增强；不装也不影响主包零依赖
+pip install "ath-sdk-python[langchain]"   # 可选增强；不装也不影响主包零依赖
 ```
 
 ```python
@@ -109,7 +110,7 @@ tools = make_ath_tools(agent)          # 默认仅放行 /ath/protected/ 前缀
 （DSH、华为九问、Dify、Coze、Claude Desktop、Cursor、阿里百炼、百度千帆等）：
 
 ```bash
-pip install "athsdk[mcp]"        # 可选增强；不装也不影响主包零依赖
+pip install "ath-sdk-python[mcp]"        # 可选增强；不装也不影响主包零依赖
 
 # stdio（桌面客户端 / DSH / 九问本地拉起）
 ATH_GATEWAY=https://gateway.example.com \
@@ -131,10 +132,10 @@ python -m ath_sdk.mcp_server --transport streamable-http --port 9131
 
 | 接入面 | 方式 | 状态 |
 | --- | --- | --- |
-| LangChain / LangGraph | `athsdk[langchain]` 工具集成 | ✅ 已验证（真实网关端到端） |
-| DeepSeek Harness（DSH） | `athsdk[mcp]` MCP 服务（stdio） | ✅ 已验证（dsh-mcp-client 桥接实测 9/9，见 [docs/dsh-integration.md](docs/dsh-integration.md)） |
-| 九问（openJiuwen / JiuwenSwarm） | `athsdk[mcp]` MCP 服务（stdio） | ✅ 已验证（openjiuwen StdioClient 实测 8/8，见 [docs/jiuwen-integration.md](docs/jiuwen-integration.md)） |
-| MCP 客户端与平台（Dify / Coze / Claude Desktop / Cursor / 百炼 / 千帆等） | `athsdk[mcp]` MCP 服务（stdio + streamable-http） | ✅ 已验证（本地网关端到端 8/8；配置样例见 [docs/clients-platforms.md](docs/clients-platforms.md)） |
+| LangChain / LangGraph | `ath-sdk-python[langchain]` 工具集成 | ✅ 已验证（真实网关端到端） |
+| DeepSeek Harness（DSH） | `ath-sdk-python[mcp]` MCP 服务（stdio） | ✅ 已验证（dsh-mcp-client 桥接实测 9/9，见 [docs/dsh-integration.md](docs/dsh-integration.md)） |
+| 九问（openJiuwen / JiuwenSwarm） | `ath-sdk-python[mcp]` MCP 服务（stdio） | ✅ 已验证（openjiuwen StdioClient 实测 8/8，见 [docs/jiuwen-integration.md](docs/jiuwen-integration.md)） |
+| MCP 客户端与平台（Dify / Coze / Claude Desktop / Cursor / 百炼 / 千帆等） | `ath-sdk-python[mcp]` MCP 服务（stdio + streamable-http） | ✅ 已验证（本地网关端到端 8/8；配置样例见 [docs/clients-platforms.md](docs/clients-platforms.md)） |
 | LlamaIndex / AutoGen / OpenAI Agents SDK / CrewAI | 各框架 MCP 客户端接入本服务 | 按需薄适配 |
 
 ## 安全约定

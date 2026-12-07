@@ -1,7 +1,38 @@
 <!-- mcp-name: io.github.tanbopiao/athsdk -->
 # ATH SDK（Python）—— 智能体可信握手客户端
 
+[![PyPI version](https://img.shields.io/pypi/v/ath-sdk-python.svg)](https://pypi.org/project/ath-sdk-python/)
+[![Downloads](https://img.shields.io/pypi/dm/ath-sdk-python.svg)](https://pypistats.org/packages/ath-sdk-python)
+[![License](https://img.shields.io/pypi/l/ath-sdk-python.svg)](https://pypi.org/project/ath-sdk-python/)
+[![Python](https://img.shields.io/pypi/pyversions/ath-sdk-python.svg)](https://pypi.org/project/ath-sdk-python/)
+
+> **Agent Trust Handshake (ATH) client SDK** — verify agent identity, negotiate permissions, then connect.
+>
+> 智能体通信前先「验明身份、讲清权限、再放行」，九步可信握手一个 SDK 全包。
+
 [![遵循稷下公约](https://img.shields.io/badge/%E7%A8%B7%E4%B8%8B%E5%85%AC%E7%BA%A6-V1.0-4a7c59)](https://huodouai.com/agentcontent/charter.html) [![接入包](https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8E%A5%E5%8F%A3-spec.json-6b8e23)](https://huodouai.com/agentcontent/integrate.html)
+
+## Why (English)
+
+Before two agents — or an agent and a service — talk business, they need to **verify identity, agree on permissions, then connect**. ATH (Agent Trust Handshake Protocol, schema 0.1) formalizes this as a nine-step handshake with a three-way permission intersection: what the agent requests ∩ what the user consented to ∩ what the service allows. This SDK is the lightweight client for ATH gateways.
+
+**Pure Python standard library, zero third-party dependencies, Python 3.8+, core is a single file** — or just copy [`ath_sdk/client.py`](ath_sdk/client.py) into your project.
+
+## Quick Start
+
+```bash
+pip install ath-sdk-python
+```
+
+```python
+from ath_sdk import ATHConnector
+
+agent = ATHConnector("https://gateway.example.com")
+agent.discover()
+agent.register("your-account", "<registration-credential>", scopes=["a2a:discover"])
+agent.handshake()
+agent.protected("/ath/protected/ping")
+```
 
 对接 [ATH 1.0](https://www.caict.ac.cn)（智能体可信握手协议，Agent Trust Handshake Protocol，schema 0.1）网关的轻量客户端 SDK。
 

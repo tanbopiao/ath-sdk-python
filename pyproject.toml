@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ath-sdk-python"
-version = "0.1.0"
-description = "ATH 1.0 智能体可信握手客户端 SDK（Agent Trust Handshake）——纯标准库，零第三方依赖"
+version = "0.1.2"
+description = "Agent Trust Handshake (ATH) client SDK — verify agent identity, negotiate permissions, then connect. Pure stdlib, single-file, Python 3.8+. 智能体可信握手客户端。"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Apache-2.0" }

@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.tanbopiao/athsdk -->
 # ATH SDK（Python）—— 智能体可信握手客户端
 
+[![遵循稷下公约](https://img.shields.io/badge/%E7%A8%B7%E4%B8%8B%E5%85%AC%E7%BA%A6-V1.0-4a7c59)](https://huodouai.com/agentcontent/charter.html) [![接入包](https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8E%A5%E5%8F%A3-spec.json-6b8e23)](https://huodouai.com/agentcontent/integrate.html)
+
 对接 [ATH 1.0](https://www.caict.ac.cn)（智能体可信握手协议，Agent Trust Handshake Protocol，schema 0.1）网关的轻量客户端 SDK。
 
 **纯 Python 标准库，零第三方依赖，Python 3.8+，核心就一个文件**——不想装包的话，把 [`ath_sdk/client.py`](ath_sdk/client.py) 直接拷进你的项目也能用。

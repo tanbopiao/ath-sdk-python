@@ -89,9 +89,15 @@ if BaseTool is not None:
         allowed_prefixes: tuple
 
         def __init__(self, connector, allowed_prefixes=("/ath/protected/",)):
-            _ATHToolCore.__init__(self, connector, allowed_prefixes)
-            super().__init__(connector=connector,
-                             allowed_prefixes=self.allowed_prefixes)
+            # 先做核心校验，再交 pydantic 初始化：字段由 BaseTool 统一接管，
+            # 避免在模型未初始化前写属性（pydantic 内部状态缺失会崩）。
+            if not hasattr(connector, "protected"):
+                raise TypeError(
+                    "connector 须提供 protected(path) 方法"
+                    "（ATHConnector 或兼容实现）"
+                )
+            BaseTool.__init__(self, connector=connector,
+                              allowed_prefixes=tuple(allowed_prefixes))
 else:
     class ATHAgentTool(_ATHToolCore):
         """独立模式工具：逻辑完整可用，挂 LangChain 需安装 langchain-core。"""

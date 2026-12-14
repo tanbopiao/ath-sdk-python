@@ -23,3 +23,33 @@ jobs:
         run: python -m compileall ath_sdk tests
       - name: Run tests (stdlib only)
         run: python -m unittest discover -s tests -v
+
+  extras:
+    runs-on: ubuntu-22.04
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.8：mcp 依赖要求 Python>=3.10，仅装 langchain；
+          # 旧版 langchain-core/pydantic 解析未验证，首期实验档不挡合并
+          - python-version: "3.8"
+            extras: "[langchain]"
+            experimental: true
+          - python-version: "3.10"
+            extras: "[langchain,mcp]"
+            experimental: false
+          - python-version: "3.12"
+            extras: "[langchain,mcp]"
+            experimental: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install with extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e '.${{ matrix.extras }}' pytest
+      - name: Run tests (with extras)
+        run: pytest -q

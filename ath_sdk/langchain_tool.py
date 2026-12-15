@@ -24,6 +24,13 @@ from .client import ATHConnector, ATHError
 
 __all__ = ["ATHAgentTool", "make_ath_tools"]
 
+_TOOL_NAME = "ath_request"
+_TOOL_DESCRIPTION = (
+    "通过 ATH 可信握手协议访问网关受保护资源。"
+    "输入为 JSON：{\"path\": \"/ath/protected/ping\"}。"
+    "仅可访问网关发现文档中列出的受保护端点。"
+)
+
 _IMPORT_HINT = (
     "要挂进 LangChain 智能体需安装 langchain-core："
     'pip install "athsdk[langchain]"（或 pip install langchain-core）；'
@@ -40,14 +47,11 @@ except ImportError:  # pragma: no cover - 依赖缺失时走独立模式
 
 
 class _ATHToolCore:
-    """工具核心逻辑：路径校验、鉴权转发、错误回包。与框架无关。"""
+    """工具核心逻辑：路径校验、鉴权转发、错误回包。与框架无关。
 
-    name = "ath_request"
-    description = (
-        "通过 ATH 可信握手协议访问网关受保护资源。"
-        "输入为 JSON：{\"path\": \"/ath/protected/ping\"}。"
-        "仅可访问网关发现文档中列出的受保护端点。"
-    )
+    name/description 不放在本类：pydantic v1 禁止基类属性遮蔽
+    同名字段，工具名与描述由各 ATHAgentTool 分支自行声明。
+    """
 
     def __init__(self, connector, allowed_prefixes=("/ath/protected/",)):
         if not hasattr(connector, "protected"):
@@ -85,6 +89,11 @@ if BaseTool is not None:
     class ATHAgentTool(_ATHToolCore, BaseTool):
         """LangChain 工具：经 ATH 可信握手访问网关受保护端点。"""
 
+        # pydantic v1（旧 langchain-core）只认带注解的字段声明，
+        # 纯类属性 name/description 会被判"field required"；
+        # 显式声明为带默认值的字段，pydantic v1/v2 双代兼容。
+        name: str = _TOOL_NAME
+        description: str = _TOOL_DESCRIPTION
         connector: object
         allowed_prefixes: tuple
 
@@ -101,6 +110,9 @@ if BaseTool is not None:
 else:
     class ATHAgentTool(_ATHToolCore):
         """独立模式工具：逻辑完整可用，挂 LangChain 需安装 langchain-core。"""
+
+        name = _TOOL_NAME
+        description = _TOOL_DESCRIPTION
 
         def __init__(self, connector, allowed_prefixes=("/ath/protected/",)):
             _ATHToolCore.__init__(self, connector, allowed_prefixes)

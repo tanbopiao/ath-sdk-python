@@ -12,8 +12,8 @@ import sys
 import tempfile
 import time
 
-REPO = "/root/workspace/.tmp/ath-sdk-python"
-GW = "/root/workspace/.tmp/repos/agent-community-gateway/gateway/ath_gateway.py"
+REPO = os.environ.get("ATH_SDK_REPO", "./ath-sdk-python")
+GW = os.environ.get("ATH_GATEWAY_PATH", "./agent-community-gateway/gateway/ath_gateway.py")
 PORT = 9199
 BASE = f"http://127.0.0.1:{PORT}"
 CONFIRM_SECRET = "e2e-confirm-" + os.urandom(8).hex()

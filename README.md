@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/ath-sdk-python.svg)](https://pypi.org/project/ath-sdk-python/)
 
 > **Agent Trust Handshake (ATH) client SDK** — verify agent identity, negotiate permissions, then connect.
-> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 按网络标准持续维护
 >
 > 智能体通信前先「验明身份、讲清权限、再放行」，九步可信握手一个 SDK 全包。
 

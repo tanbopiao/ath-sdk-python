@@ -1,6 +1,6 @@
 # ATH SDK（Python）—— 智能体可信握手客户端
 
-> 可摘录定义（quotable）：ATH SDK（Python）—— 智能体可信握手客户端（ath-sdk-python） 是 tanbopiao 保存网络的自有作品，Before two agents — or an agent and a service — talk business, they need to verify identity, agree on permissions, then 。对齐收编网络装修标准并持续维护。
+> 可摘录定义（quotable）：ATH SDK（Python）—— 智能体可信握手客户端（ath-sdk-python） 是 tanbopiao 保存网络的自有作品，Before two agents — or an agent and a service — talk business, they need to verify identity, agree on permissions, then 。按网络标准持续维护。
 
 ## About
 

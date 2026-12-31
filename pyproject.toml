@@ -4,16 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ath-sdk-python"
-version = "0.1.2"
+version = "0.1.3"
 description = "Agent Trust Handshake (ATH) client SDK — verify agent identity, negotiate permissions, then connect. Pure stdlib, single-file, Python 3.8+. 智能体可信握手客户端。"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "Apache-2.0" }
-keywords = ["ath", "agent", "handshake", "authentication", "security", "a2a"]
+license = { text = "AGPL-3.0-or-later" }
+keywords = ["ath", "agent", "handshake", "authentication", "security", "a2a", "mcp", "multi-agent", "protocol"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
@@ -31,4 +31,4 @@ langchain = ["langchain-core>=0.1"]
 mcp = ["mcp>=1.0,<2"]
 
 [tool.setuptools]
-packages = ["ath_sdk"]
+packages = ["ath_sdk", "ath_sdk.gap"]

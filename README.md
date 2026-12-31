@@ -201,9 +201,30 @@ python -m ath_sdk.mcp_server --transport streamable-http --port 9131
 
 本 SDK 是「对齐信通院 ATH 1.0 规范的实践者」实现的客户端库，非中国信通院官方组件；对接官方评估请以信通院发布为准。
 
+## GAP 协议栈子包（v0.1.3 新增）
+
+`ath_sdk.gap` 是通用智能体协议栈（GAP-SPEC-002 V2.0.0）的最小可运行核心，纯标准库零依赖：
+
+```python
+from ath_sdk.gap import GapMessage, did_document, gap_probe
+
+msg = GapMessage("DID-BR-000002", "GAP-1234abcd", "request", "task", "L2",
+                 "2027-01-01T00:00:00+08:00", payload={"job": "demo"})
+msg.sign_with("your-key")          # HMAC-SHA256，密钥当次传入不落盘
+assert msg.verify("your-key")
+print(gap_probe())                 # ('绿', 'gap v2.0.0 四件套自检通过…')
+```
+
+四件套：`message`（GAP-Message v2.0 信封校验/指纹/标准响应）、`did`（DID 文档与 HMAC-SHA256 签名验签）、`capabilities`（Agent Card 与能力注册表条目互映射）、`adapters`（A2A/MCP 适配桩，只定接口 + noop 纯映射，不发网络请求）。规范全文见 [docs/gap-spec-002-archive.md](docs/gap-spec-002-archive.md)。当前为草案迭代阶段的早期版本，接口可能随规范演进调整。
+
 ## License
 
-Apache-2.0
+双许可（Dual License）：
+
+- **AGPL-3.0-or-later**：开源使用默认适用 GNU Affero 通用公共许可证 v3 或更高版本（见 [LICENSE](LICENSE)）；
+- **商业许可（Commercial License）**：需要在闭源产品中集成、或 AGPL 条款不适用时，联系维护者获取商业授权。
+
+0.1.2 及更早版本以 Apache-2.0 发布；自 0.1.3 起统一为上述双许可。
 
 <!-- PORTAL:START (auto portal links, do not remove) -->
 
